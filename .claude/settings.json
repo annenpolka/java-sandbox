@@ -1,0 +1,23 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path // .tool_response.filePath' | { read -r f; if echo \"$f\" | grep -qE '\\.java$'; then mise exec -- gradle spotlessApply -q 2>/dev/null; fi; }",
+            "timeout": 30,
+            "statusMessage": "Formatting Java..."
+          },
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path // .tool_response.filePath' | { read -r f; if echo \"$f\" | grep -qE '\\.java$'; then mise exec -- gradle compileJava compileTestJava -q; fi; }",
+            "timeout": 30,
+            "statusMessage": "Compiling Java..."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+# Gradle build output
+build/
+.gradle/
+
+# No Gradle Wrapper (managed by mise)
+gradlew
+gradlew.bat
+gradle/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
